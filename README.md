@@ -1,66 +1,368 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💰 Finanzas API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> **ES** | [EN](#-finanzas-api-english)
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 💰 Finanzas API
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+API REST desarrollada en Laravel 10 como backend de una aplicación de finanzas personales. Gestiona autenticación, cuentas, categorías, transacciones y presupuestos, con endpoints de reportes para alimentar gráficas en el frontend.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+🔗 **Frontend:** [finanzas-app](https://github.com/anahigalindo/finanzas-app)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 🛠️ Stack
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- PHP 8.1 + Laravel 10
+- MySQL
+- Laravel Sanctum (autenticación por tokens)
+- Eloquent ORM
+- Policies (autorización por recurso)
+- Form Requests (validación)
+- DB::transaction (operaciones atómicas)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+### ✨ Funcionalidades
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- 🔐 Autenticación completa con tokens Sanctum (registro, login, logout)
+- 🏦 CRUD de cuentas (efectivo, banco, crédito) con actualización automática de saldos
+- 🏷️ CRUD de categorías con color e ícono
+- 💸 CRUD de transacciones (ingresos, gastos y transferencias) usando transacciones de base de datos atómicas
+- 🎯 CRUD de presupuestos con cálculo de porcentaje de uso por período
+- 📊 Endpoints de reportes: resumen mensual, gastos por categoría y evolución en el tiempo
+- 🛡️ Protección de recursos: cada usuario solo accede a sus propios datos mediante Policies
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### 📁 Estructura del proyecto
 
-## Contributing
+```
+app/
+├── Http/
+│   ├── Controllers/Api/
+│   │   ├── AuthController.php
+│   │   ├── AccountController.php
+│   │   ├── CategoryController.php
+│   │   ├── TransactionController.php
+│   │   ├── BudgetController.php
+│   │   └── ReportController.php
+│   └── Requests/
+│       └── Auth/
+│           ├── RegisterRequest.php
+│           └── LoginRequest.php
+├── Models/
+│   ├── User.php
+│   ├── Account.php
+│   ├── Category.php
+│   ├── Transaction.php
+│   └── Budget.php
+└── Policies/
+    ├── AccountPolicy.php
+    ├── CategoryPolicy.php
+    ├── TransactionPolicy.php
+    └── BudgetPolicy.php
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+database/migrations/
+routes/
+└── api.php
+```
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 🔌 Endpoints
 
-## Security Vulnerabilities
+#### Autenticación (públicos)
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Registro de usuario |
+| POST | `/api/auth/login` | Login — devuelve token |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+#### Autenticación (protegidos)
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| POST | `/api/auth/logout` | Cerrar sesión |
+| GET | `/api/auth/me` | Usuario autenticado |
 
-## License
+#### Cuentas
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/accounts` | Listar cuentas |
+| POST | `/api/accounts` | Crear cuenta |
+| GET | `/api/accounts/{id}` | Ver cuenta |
+| PUT | `/api/accounts/{id}` | Editar cuenta |
+| DELETE | `/api/accounts/{id}` | Eliminar cuenta |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+#### Categorías
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/categories` | Listar categorías |
+| POST | `/api/categories` | Crear categoría |
+| GET | `/api/categories/{id}` | Ver categoría |
+| PUT | `/api/categories/{id}` | Editar categoría |
+| DELETE | `/api/categories/{id}` | Eliminar categoría |
+
+#### Transacciones
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/transactions` | Listar con filtros (type, from, to, category_id, account_id) |
+| POST | `/api/transactions` | Crear transacción |
+| GET | `/api/transactions/{id}` | Ver transacción |
+| PUT | `/api/transactions/{id}` | Editar transacción |
+| DELETE | `/api/transactions/{id}` | Eliminar transacción |
+
+#### Presupuestos
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/budgets` | Listar presupuestos |
+| POST | `/api/budgets` | Crear presupuesto |
+| GET | `/api/budgets/{id}` | Ver presupuesto |
+| PUT | `/api/budgets/{id}` | Editar presupuesto |
+| DELETE | `/api/budgets/{id}` | Eliminar presupuesto |
+| GET | `/api/budgets-status` | Estado de uso por presupuesto |
+
+#### Reportes
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/reports/summary` | Resumen mensual (ingresos, gastos, balance, ahorro) |
+| GET | `/api/reports/by-category` | Gastos agrupados por categoría |
+| GET | `/api/reports/timeline` | Evolución de los últimos N meses |
+
+---
+
+### 🚀 Instalación
+
+```bash
+# Clonar el repositorio
+git clone https://github.com/anahigalindo/finanzas-api.git
+cd finanzas-api
+
+# Instalar dependencias
+composer install
+
+# Configurar variables de entorno
+cp .env.example .env
+# Editar .env con tus credenciales de base de datos
+
+# Generar clave de la aplicación
+php artisan key:generate
+
+# Instalar Sanctum
+php artisan install:api
+
+# Correr migraciones
+php artisan migrate
+
+# Levantar el servidor
+php artisan serve
+```
+
+---
+
+### ⚙️ Variables de entorno
+
+```env
+APP_NAME="Finanzas API"
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=finanzas_db
+DB_USERNAME=root
+DB_PASSWORD=
+
+SANCTUM_STATEFUL_DOMAINS=localhost:5173
+FRONTEND_URL=http://localhost:5173
+```
+
+---
+
+### 👤 Autora
+
+Desarrollado por **Anahi Galindo**  
+🔗 GitHub: [@anahigalindo](https://github.com/anahigalindo)
+
+---
+---
+
+## 💰 Finanzas API (English)
+
+REST API built with Laravel 10 as the backend for a personal finance application. Handles authentication, accounts, categories, transactions and budgets, with reporting endpoints to feed charts on the frontend.
+
+🔗 **Frontend:** [finanzas-app](https://github.com/anahigalindo/finanzas-app)
+
+---
+
+### 🛠️ Stack
+
+- PHP 8.1 + Laravel 10
+- MySQL
+- Laravel Sanctum (token-based authentication)
+- Eloquent ORM
+- Policies (resource-level authorization)
+- Form Requests (validation)
+- DB::transaction (atomic operations)
+
+---
+
+### ✨ Features
+
+- 🔐 Full authentication with Sanctum tokens (register, login, logout)
+- 🏦 Account CRUD (cash, bank, credit) with automatic balance updates
+- 🏷️ Category CRUD with color and icon
+- 💸 Transaction CRUD (income, expenses and transfers) using atomic database transactions
+- 🎯 Budget CRUD with usage percentage calculation per period
+- 📊 Reporting endpoints: monthly summary, expenses by category and timeline
+- 🛡️ Resource protection: each user only accesses their own data via Policies
+
+---
+
+### 📁 Project Structure
+
+```
+app/
+├── Http/
+│   ├── Controllers/Api/
+│   │   ├── AuthController.php
+│   │   ├── AccountController.php
+│   │   ├── CategoryController.php
+│   │   ├── TransactionController.php
+│   │   ├── BudgetController.php
+│   │   └── ReportController.php
+│   └── Requests/
+│       └── Auth/
+│           ├── RegisterRequest.php
+│           └── LoginRequest.php
+├── Models/
+│   ├── User.php
+│   ├── Account.php
+│   ├── Category.php
+│   ├── Transaction.php
+│   └── Budget.php
+└── Policies/
+    ├── AccountPolicy.php
+    ├── CategoryPolicy.php
+    ├── TransactionPolicy.php
+    └── BudgetPolicy.php
+
+database/migrations/
+routes/
+└── api.php
+```
+
+---
+
+### 🔌 Endpoints
+
+#### Auth (public)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | User registration |
+| POST | `/api/auth/login` | Login — returns token |
+
+#### Auth (protected)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/logout` | Logout |
+| GET | `/api/auth/me` | Authenticated user |
+
+#### Accounts
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/accounts` | List accounts |
+| POST | `/api/accounts` | Create account |
+| GET | `/api/accounts/{id}` | Get account |
+| PUT | `/api/accounts/{id}` | Update account |
+| DELETE | `/api/accounts/{id}` | Delete account |
+
+#### Categories
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/categories` | List categories |
+| POST | `/api/categories` | Create category |
+| GET | `/api/categories/{id}` | Get category |
+| PUT | `/api/categories/{id}` | Update category |
+| DELETE | `/api/categories/{id}` | Delete category |
+
+#### Transactions
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/transactions` | List with filters (type, from, to, category_id, account_id) |
+| POST | `/api/transactions` | Create transaction |
+| GET | `/api/transactions/{id}` | Get transaction |
+| PUT | `/api/transactions/{id}` | Update transaction |
+| DELETE | `/api/transactions/{id}` | Delete transaction |
+
+#### Budgets
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/budgets` | List budgets |
+| POST | `/api/budgets` | Create budget |
+| GET | `/api/budgets/{id}` | Get budget |
+| PUT | `/api/budgets/{id}` | Update budget |
+| DELETE | `/api/budgets/{id}` | Delete budget |
+| GET | `/api/budgets-status` | Budget usage status |
+
+#### Reports
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/reports/summary` | Monthly summary (income, expenses, balance, savings) |
+| GET | `/api/reports/by-category` | Expenses grouped by category |
+| GET | `/api/reports/timeline` | Evolution over the last N months |
+
+---
+
+### 🚀 Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/anahigalindo/finanzas-api.git
+cd finanzas-api
+
+# Install dependencies
+composer install
+
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your database credentials
+
+# Generate application key
+php artisan key:generate
+
+# Install Sanctum
+php artisan install:api
+
+# Run migrations
+php artisan migrate
+
+# Start the server
+php artisan serve
+```
+
+---
+
+### ⚙️ Environment Variables
+
+```env
+APP_NAME="Finanzas API"
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=finanzas_db
+DB_USERNAME=root
+DB_PASSWORD=
+
+SANCTUM_STATEFUL_DOMAINS=localhost:5173
+FRONTEND_URL=http://localhost:5173
+```
+
+---
+
+### 👤 Author
+
+Developed by **Anahi Galindo**  
+🔗 GitHub: [@anahigalindo](https://github.com/anahigalindo)
